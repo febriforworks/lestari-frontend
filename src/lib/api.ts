@@ -254,6 +254,43 @@ export const adminApi = {
       method: 'PUT',
       body: JSON.stringify({ settings }),
     }),
+
+  // Transactions
+  getTransactions: (params?: { page?: number; limit?: number; type?: string; month?: string; year?: string }) => {
+    const searchParams = new URLSearchParams();
+    if (params?.page) searchParams.set('page', String(params.page));
+    if (params?.limit) searchParams.set('limit', String(params.limit));
+    if (params?.type) searchParams.set('type', params.type);
+    if (params?.month) searchParams.set('month', params.month);
+    if (params?.year) searchParams.set('year', params.year);
+    const qs = searchParams.toString();
+    return fetchApi<PaginatedResponse<any>>(`/transactions/admin${qs ? `?${qs}` : ''}`);
+  },
+
+  getTransactionSummary: (params?: { month?: string; year?: string }) => {
+    const searchParams = new URLSearchParams();
+    if (params?.month) searchParams.set('month', params.month);
+    if (params?.year) searchParams.set('year', params.year);
+    const qs = searchParams.toString();
+    return fetchApi<ApiResponse<any>>(`/transactions/admin/summary${qs ? `?${qs}` : ''}`);
+  },
+
+  createTransaction: (data: any) =>
+    fetchApi<ApiResponse<any>>('/transactions/admin', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    }),
+
+  updateTransaction: (id: string, data: any) =>
+    fetchApi<ApiResponse<any>>(`/transactions/admin/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(data),
+    }),
+
+  deleteTransaction: (id: string) =>
+    fetchApi<ApiResponse<any>>(`/transactions/admin/${id}`, {
+      method: 'DELETE',
+    }),
 };
 
 export function formatPrice(price: number): string {

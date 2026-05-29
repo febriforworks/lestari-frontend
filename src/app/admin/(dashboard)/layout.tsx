@@ -4,11 +4,12 @@ import { useEffect, useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { LayoutDashboard, Package, FileText, Star, MessageSquare, Image as ImageIcon, Settings, LogOut, Menu, X, Home } from 'lucide-react';
+import { LayoutDashboard, Package, FileText, Star, MessageSquare, Image as ImageIcon, Settings, LogOut, Menu, X, Home, DollarSign } from 'lucide-react';
 import { api } from '@/lib/api';
 
 const sidebarLinks = [
   { href: '/admin/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/admin/keuangan', label: 'Keuangan', icon: DollarSign },
   { href: '/admin/produk', label: 'Produk', icon: Package },
   { href: '/admin/blog', label: 'Blog', icon: FileText },
   { href: '/admin/testimoni', label: 'Testimoni', icon: Star },
