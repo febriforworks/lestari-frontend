@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, Suspense } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useSearchParams } from 'next/navigation';
@@ -14,7 +14,7 @@ const categories = [
   { value: 'bibit', label: 'Bibit' },
 ];
 
-export default function ProdukPage() {
+function ProdukContent() {
   const searchParams = useSearchParams();
   const [products, setProducts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -88,5 +88,13 @@ export default function ProdukPage() {
         </div>
       </section>
     </>
+  );
+}
+
+export default function ProdukPage() {
+  return (
+    <Suspense fallback={<div className="text-center py-32 text-neutral">Memuat halaman produk...</div>}>
+      <ProdukContent />
+    </Suspense>
   );
 }
